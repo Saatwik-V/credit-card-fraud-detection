@@ -64,7 +64,6 @@ def run_notebooks():
     print("  jupyter notebook\n")
     print("Then open each notebook and run all cells in order:\n")
     for i, nb in enumerate(notebooks, 1):
-        person = nb.split['Person'][1].split('_')[0]
         print(f"  {i}. {nb}")
     
     print("\nOr use nbconvert:")
@@ -80,7 +79,7 @@ def start_frontend():
         return
     
     print("Starting Flask app...")
-    print("Visit: http://localhost:5000\n")
+    print("Visit: http://127.0.0.1:8080\n")
     
     os.chdir('frontend')
     try:

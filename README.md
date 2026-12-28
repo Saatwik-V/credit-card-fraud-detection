@@ -45,11 +45,41 @@ Accuracy looks high mostly because fraud is rare: a model that says "legitimate"
 
 ## Try it
 
+You need Python 3.10 or newer (tested on 3.13). The trained model and all saved matrices are committed, so you can score transactions without re-running anything.
+
 ```bash
+git clone https://github.com/Saatwik-V/credit_card_fraud_detection.git
+cd credit_card_fraud_detection
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python quickstart.py        # runs the whole pipeline
-./run_frontend.sh           # starts the Flask page
 ```
+
+**1. Score a transaction in the browser**
+
+```bash
+./run_frontend.sh        # same as: cd frontend && python app.py
+```
+
+Open <http://127.0.0.1:8080> (port 8080, because macOS reserves 5000), fill in the form and read the risk level and the five features that moved the score most. The code is in [`frontend/app.py`](frontend/app.py) (model loading and the `/predict` route), [`frontend/templates/index.html`](frontend/templates/index.html) and [`frontend/static/`](frontend/static/). To call it without the page:
+
+```bash
+curl -s -X POST localhost:8080/predict -H 'content-type: application/json' \
+  -d '{"amount":4200,"transaction_hour":3,"merchant_category":"Electronics","foreign_transaction":1,"location_mismatch":1,"device_trust_score":30,"velocity_last_24h":9,"cardholder_age":34}'
+```
+
+**2. Re-run the maths**
+
+```bash
+jupyter lab notebooks/    # run the four notebooks in order, top to bottom
+# or, without a browser:
+for n in notebooks/Person*.ipynb; do jupyter nbconvert --to notebook --execute --inplace "$n"; done
+```
+
+The notebooks read [`data/dataset.csv`](data/dataset.csv) and write the matrices in `data/` and the model in `models/`, so each one needs the one before it. All four were executed from a clean copy of the repository to check this.
+
+**3. The menu script**
+
+`python quickstart.py` is a small menu, not a pipeline runner: option 1 prints the notebook commands above, 2 starts the Flask page, 3 checks that the model and matrices exist, 4 prints the saved metrics.
 
 <details>
 <summary><code>ls</code>&nbsp; what is in the repository</summary>
